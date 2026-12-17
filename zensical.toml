@@ -29,7 +29,6 @@ nav = [
     { "Commands, ports and versions" = "reference.md" },
     { "Configuration" = "configuration.md" },
     { "NemoClaw Agent Configs" = "agent-configs.md" },
-    { "Migrate existing settings" = "migration.md" },
     { "Operations and recovery" = "operations.md" },
     { "Validation and limits" = "status.md" },
   ] },

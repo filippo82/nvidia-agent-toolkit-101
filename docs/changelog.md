@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Start deployments with `nemoclaw.yaml` and `toolkit.yaml`. The CLI now
+  accepts only the two-file setup. See [separate projects](configuration.md#separate-projects)
+  to try different settings without changing the default files.
+
 ## 0.1.0
 
 This first version walks through deploying Hermes with the NVIDIA Agent

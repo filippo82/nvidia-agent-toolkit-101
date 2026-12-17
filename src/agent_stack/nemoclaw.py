@@ -278,7 +278,8 @@ def check_plan(data, *, removing=False):
         print(f"Deferred: {item}")
     if blocked and not removing:
         raise ValueError(
-            "Replacement or deletion requires a verified backup and separate migration"
+            "Replacement or deletion blocked. Verify your backup and use a separate project. "
+            "See docs/operations.md."
         )
 
 

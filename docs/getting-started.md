@@ -37,8 +37,7 @@ The optional standalone documentation preview uses 8091.
 ## Get the code
 
 Run the following on the **deployment host**. If you already have a checkout,
-enter it and run `git status -sb`. Keep existing state and [migrate older
-settings](migration.md) before initializing a new configuration.
+enter it and start at `git rev-parse HEAD`.
 
 ```sh
 cd "$HOME"

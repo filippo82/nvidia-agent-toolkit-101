@@ -7,8 +7,7 @@ before continuing.
 
 ## Initialize configuration
 
-For a fresh checkout, choose the **same row as preflight**. If you have a
-legacy `config.yaml` or `config.local.yaml`, [migrate it](migration.md) first.
+Choose the **same row as preflight** and run the command from the checkout root.
 
 | Engine | Command |
 | --- | --- |
@@ -167,7 +166,8 @@ Look for your endpoint and credential **variable name**, an agent image with a
 real `@sha256` digest, a managed gateway and the `toolkit-hermes` sandbox.
 Expect `create` entries on first use. Some gateway and Fabric checks are
 deferred until apply. An unchanged deployment can show `No deployment changes`.
-If a resource would be replaced or deleted, stop and review [migration](operations.md#change-configuration-and-recreate).
+If a resource would be replaced or deleted, stop and review
+[how to change a deployment safely](operations.md#change-configuration-and-recreate).
 
 ## Start and check readiness
 

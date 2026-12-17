@@ -1,7 +1,5 @@
 # Deploying Hermes with NemoClaw Agent Configs
 
-All deployments use NemoClaw. See [migration](migration.md) for older installations.
-
 ## Managed deployment
 
 For step-by-step setup, start with [getting started](getting-started.md).
@@ -50,7 +48,7 @@ agent, one referenced OpenAI-compatible inference provider and the two
 evaluation aliases. Keep the readiness and accounting plugins enabled.
 [Toolkit settings](configuration.md) supply the routing and pricing files
 that the native harness loads. Change [sandbox access](policies.md) directly
-in the Agent Config. See [migration](migration.md) for alternate names.
+in the Agent Config. To use alternate filenames, see [separate projects](configuration.md#separate-projects).
 
 ## Build and review
 

@@ -125,7 +125,9 @@ def digest(value: Any) -> str:
 
 def read_yaml(path: Path) -> dict:
     if not path.is_file():
-        raise ValueError(f"Missing {path}. Copy the matching .example or run agent-stack migrate.")
+        raise ValueError(
+            f"Missing {path}. See docs/first-run.md to initialize nemoclaw.yaml and toolkit.yaml."
+        )
     try:
         data = yaml.load(path.read_text(), Loader=UniqueLoader)
     except (yaml.YAMLError, TypeError) as exc:
@@ -251,12 +253,11 @@ def resolve(document: dict, toolkit: dict) -> StackConfig:
 
 def _resolve(document, toolkit):
     if (
-        document.get("apiVersion") != "nemoclaw.nvidia.com/v1alpha1"
+        "schema_version" in document
+        or document.get("apiVersion") != "nemoclaw.nvidia.com/v1alpha1"
         or document.get("kind") != "NemoClawConfig"
     ):
-        raise ValueError(
-            "Expected a NemoClaw Agent Config. Use agent-stack migrate --from OLD_FILE"
-        )
+        raise ValueError("Expected a NemoClaw Agent Config. Compare with nemoclaw.yaml.example.")
     if set(toolkit) != {"hermes", "evaluation", "switchyard", "pricing"}:
         raise ValueError("toolkit.yaml requires exactly hermes, evaluation, switchyard and pricing")
     pins = toolkit["hermes"]
@@ -350,10 +351,7 @@ def _resolve(document, toolkit):
 
 
 def load(path: Path, toolkit: Path | None = None) -> StackConfig:
-    native = read_yaml(path)
-    if "schema_version" in native:
-        raise ValueError(f"Legacy config. Run agent-stack migrate --from {path}")
-    return resolve(native, read_yaml(toolkit or path.with_name("toolkit.yaml")))
+    return resolve(read_yaml(path), read_yaml(toolkit or path.with_name("toolkit.yaml")))
 
 
 def runtime_dir(root: Path, config: StackConfig) -> Path:

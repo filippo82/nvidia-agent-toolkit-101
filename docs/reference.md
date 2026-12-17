@@ -11,8 +11,9 @@ uv run agent-stack eval --help
 uv run agent-stack --config nemoclaw.local.yaml --toolkit toolkit.local.yaml configure
 ```
 
-The defaults are `--config nemoclaw.yaml` and a sibling `toolkit.yaml`. The third example uses [alternative files](migration.md#separate-projects).
-Repeat the option on every command for that project.
+The defaults are `--config nemoclaw.yaml` and a sibling `toolkit.yaml`.
+The third example uses [alternative files](configuration.md#separate-projects).
+Repeat both options on every command for that project.
 
 ## Setup scripts
 
@@ -42,7 +43,6 @@ installation and interactive logins to the operator. Ansible is planned.
 | `docs` | Build and serve the searchable guides until Ctrl+C | Checkout and locked development dependencies |
 | `docs --port 9091` | Change the standalone loopback port | Choose a free port |
 | `docs --build-only` | Rebuild `web/docs/` and exit | Use instead of `--port` |
-| `migrate --from FILE` | Write both source files from a legacy configuration | Unused destination names, checkout only |
 | `configure` | Validate, assign a stable project UID and write a preview | Both YAML files, no key or Docker required |
 | `doctor` | Check bundle, schema, engine (including Docker Buildx or Podman networking) and credential references | Engine, bundle and key for default client |
 | `build` | Build the agent, Gym and verifier locally and record image identities | Same engine socket used for deployment, network for downloads |

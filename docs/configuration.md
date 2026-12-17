@@ -4,8 +4,7 @@ On a fresh checkout, [initialize the files for your engine](first-run.md#initial
 The initializer uses [nemoclaw.yaml.example](../nemoclaw.yaml.example) and
 [toolkit.yaml.example](../toolkit.yaml.example) and records the local socket.
 Edit the resulting `nemoclaw.yaml` and `toolkit.yaml` in the checkout. Keep
-credentials in the private `.env` file. Follow [migration](migration.md) for
-older configurations.
+credentials in the private `.env` file.
 
 ## Settings reference
 
@@ -135,4 +134,45 @@ and incomplete failed attempts.
 Each evaluation saves prices in its manifest. Editing today's `toolkit.yaml` and
 regenerating an old report **does not reprice that run**. For a new comparison,
 update prices, rebuild, review the plan and run a new evaluation under the
-new settings. Use a separate project if replacement is required. Do not modify historical evidence to imply usage that was not captured.
+new settings. Use a [separate project](#separate-projects) if replacement is
+required. Do not modify historical evidence to imply usage that was not captured.
+
+## Separate projects
+
+To try a different build or policy on the same engine, start with your
+[initialized files](first-run.md#initialize-configuration) in the checkout
+root. Projects in one checkout share `.env`, reports and viewer port 8090.
+Run one viewer at a time. Use a separate checkout if you need independent
+credentials or reports.
+
+Choose two unused filenames ending in `.local.yaml` so Git ignores them.
+The following commands keep the original settings intact. If either
+destination already exists, choose a different name throughout this example.
+
+```sh
+cp -n nemoclaw.yaml nemoclaw.local.yaml
+cp -n toolkit.yaml toolkit.local.yaml
+```
+
+Before running any commands for the second project, edit `nemoclaw.local.yaml`.
+
+1. Set `metadata.name` to an unused project name such as `toolkit-next`.
+2. Use the zero UID and zero image digest from the [example](../nemoclaw.yaml.example)
+   so the new deployment gets its own identity and uses its own build.
+3. Keep the engine socket. Choose free ports, for example `17672` for
+   `spec.gateway.target.docker.port` (or `spec.gateway.target.podman.port`)
+   and `8643` for `spec.sandboxes.toolkit-hermes.harness.settings.interfaces.api.port`.
+
+Make any routing, build or pricing changes in `toolkit.local.yaml`. Run
+`configure` first and confirm the preview path includes `toolkit-next`
+or your chosen name. Then build and inspect the plan.
+
+```sh
+uv run agent-stack --config nemoclaw.local.yaml --toolkit toolkit.local.yaml configure
+uv run agent-stack --config nemoclaw.local.yaml --toolkit toolkit.local.yaml build
+uv run agent-stack --config nemoclaw.local.yaml --toolkit toolkit.local.yaml plan
+```
+
+Check the project name and ports before [starting the agent](first-run.md#start-and-check-readiness).
+Repeat both options **before every subcommand** for this project, including
+`up`, `status` and `down`. Omitting them selects the default files.

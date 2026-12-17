@@ -18,10 +18,6 @@ def initialize(root, engine, context, socket):
     for path in (native, toolkit, env):
         if path.is_symlink() or (path.exists() and not path.is_file()):
             raise ValueError(f"Expected a regular file at {path}")
-    if not native.exists() and any(
-        (root / p).exists() for p in ("config.yaml", "config.local.yaml")
-    ):
-        raise ValueError("Legacy configuration found. Follow docs/migration.md first.")
     if env.exists() and env.stat().st_mode & 0o077:
         raise ValueError("Restrict the existing credentials file with chmod 600 .env and retry.")
 
@@ -37,7 +33,10 @@ def initialize(root, engine, context, socket):
     if not native.exists():
         target[engine] = target.pop("docker")
     if set(target) != {engine}:
-        raise ValueError("Existing gateway uses another engine. See docs/migration.md.")
+        raise ValueError(
+            "Existing gateway uses another engine. Use the engine in nemoclaw.yaml "
+            "or set up a separate project in a fresh checkout."
+        )
     settings = target[engine]
     existing = settings.get("engine")
     if socket and existing and existing != socket:

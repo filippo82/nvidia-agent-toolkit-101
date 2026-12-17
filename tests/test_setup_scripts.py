@@ -187,6 +187,9 @@ def test_init_preserves_sources_and_policy(checkout):
     saved = {p: p.read_bytes() for p in (env, native, checkout / "toolkit.yaml")}
     assert run(checkout, *args).returncode == 0
     assert run(checkout, "init_config.py", "--socket", "unix:///other.sock").returncode == 1
+    conflict = run(checkout, "init_config.py", "--engine", "podman")
+    assert conflict.returncode == 1
+    assert "Use the engine in nemoclaw.yaml" in conflict.stderr
     assert all(p.read_bytes() == data for p, data in saved.items())
 
 

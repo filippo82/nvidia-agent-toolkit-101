@@ -99,7 +99,7 @@ Check the selected policy name, every grant and the proposed actions.
 Network-only updates can close existing connections. Filesystem, process
 or Landlock changes require replacement. If the plan reports replacement
 or deletion, stop. [Back up](operations.md#backup-and-recovery-limits)
-and [create a separate project](migration.md#separate-projects). The CLI
+and [create a separate project](configuration.md#separate-projects). The CLI
 does not authorize a destructive replacement during normal startup.
 
 For an accepted in-place update, apply and inspect the loaded revision.

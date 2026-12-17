@@ -22,8 +22,6 @@ def main() -> None:
         "--toolkit", type=Path, help="defaults to toolkit.yaml alongside the Agent Config"
     )
     sub = parser.add_subparsers(dest="command", required=True)
-    migrate = sub.add_parser("migrate", help="convert a legacy configuration offline")
-    migrate.add_argument("--from", dest="source", required=True, type=Path)
     for command, help_text in {
         "doctor": "check the pinned bundle, container engine and provider settings",
         "configure": "validate settings and render configuration offline",
@@ -72,12 +70,6 @@ def main() -> None:
             return
         from agent_stack import nemoclaw
 
-        if args.command == "migrate":
-            from agent_stack.migration import migrate
-
-            return migrate(
-                args.source, args.config, args.toolkit or args.config.with_name("toolkit.yaml")
-            )
         config = load(args.config.resolve(), args.toolkit)
         if args.command == "web" or (args.command == "up" and args.web):
             from agent_stack.documentation import build

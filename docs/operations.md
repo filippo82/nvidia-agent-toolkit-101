@@ -49,8 +49,8 @@ sandbox storage, credentials and reports are retained across normal shutdown.
 1. Record the current Git revision, Docker context, project,
    bundle and build record. Preserve the current configuration and export
    important files before changing pins or settings.
-2. For a fresh experiment, use another checkout or an alternate configuration
-   in the root, a new project name and distinct ports. See [migration](migration.md).
+2. For a fresh experiment, [create a separate project](configuration.md#separate-projects)
+   with a new name and distinct ports.
    If you stopped the project with `down`, restart it on the original build
    before planning any in-place changes. A stopped deployment requires its
    matching build and configuration to resume. Planning while stopped can

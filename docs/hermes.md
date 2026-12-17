@@ -53,7 +53,7 @@ uv run agent-stack status
 The API stays running. A new `connect` starts a separate client. Ask it to read
 the file again to check persistence. Files under `/sandbox` normally survive
 `down` and `up` on the same deployment. The evaluation directory
-`/sandbox/work` can be reset between tasks. Export important files before
-migration. Never assume a new chat retains earlier conversation context.
+`/sandbox/work` can be reset between tasks. [Export important files](operations.md#backup-and-recovery-limits)
+before replacing a sandbox. Never assume a new chat retains earlier conversation context.
 
 **Next** — exit the terminal client and [verify both API aliases](first-run.md#try-the-agent-and-check-the-integration).

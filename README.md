@@ -63,8 +63,6 @@ stop the preview. No Docker, configuration or API keys are needed. You can also
 - [nemoclaw.yaml](nemoclaw.yaml.example) configures the managed OpenShell gateway, [sandbox policies](docs/policies.md), provider, Hermes harness, agent and Relay plugins.
 - [toolkit.yaml](toolkit.yaml.example) defines Switchyard routing, component pins, NeMo Gym experiments and model prices. Provider secrets belong in `.env`.
 
-Already have `config.yaml` or `config.local.yaml`? Start with [migration](docs/migration.md) before copying the examples.
-
 ## After deployment
 
 - [Talk to Hermes](docs/hermes.md) and [inspect sandbox policies](docs/policies.md).

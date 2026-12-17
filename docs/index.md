@@ -25,7 +25,7 @@ was a separate application framework.
 | Fix missing host tools | [Mac with Docker](mac.md) · [Ubuntu Docker](ubuntu.md) · [Ubuntu Podman](podman.md) |
 | Inspect a running deployment | [Verify the stack](first-run.md#start-and-check-readiness) · [Talk to Hermes](hermes.md) |
 | Control network and disk access | [NemoClaw Agent Configs](agent-configs.md) · [Sandbox policies](policies.md) |
-| Change settings or recover | [Configuration](configuration.md) · [Commands](reference.md) · [Operations](operations.md) · [Migration](migration.md) |
+| Change settings or recover | [Configuration](configuration.md) · [Commands](reference.md) · [Operations](operations.md) |
 
 ## Use cases
 

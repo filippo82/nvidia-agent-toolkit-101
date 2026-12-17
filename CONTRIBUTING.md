@@ -113,7 +113,7 @@ Review `git status --short` and `git diff --cached`. Commit the intended files,
 push with `git push -u origin HEAD` and open a pull request against `main`.
 Describe the problem, what changed and how to verify it. Link related issues
 and update affected guides. List offline checks separately from native or
-live tests, including any untested platforms or migration risks.
+live tests, including any untested platforms or risks to existing deployments.
 
 By submitting a contribution, you agree to provide it under this project's
 [Apache License 2.0](LICENSE).

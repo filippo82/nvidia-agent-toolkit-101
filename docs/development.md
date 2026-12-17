@@ -221,15 +221,15 @@ with secrets removed. Documentation and tests are contributions under the
 
 ## CLI reference
 
-See [Agent Configs](agent-configs.md) for deployment commands, migration and
+See [Agent Configs](agent-configs.md) for deployment commands and
 local image builds. The host integration is in `nemoclaw.py` and `transport.py`.
 Keep the bundle and catalog aligned. Update the Hermes archive checksum with
 its source pin. Check Fabric readiness and Relay activation independently.
 Use the [command and port reference](reference.md) for CLI syntax.
 
 Use the native Agent Config for supported deployment features. Add toolkit
-fields only for local build inputs, routing, evaluation and pricing. Maintain
-the [migration command](migration.md) and keep older report fixtures readable.
+fields only for local build inputs, routing, evaluation and pricing. Keep
+older report fixtures readable.
 
 `--smoke`, `--suite` and `--resume` are mutually exclusive. Split, repeats and
 pacing are campaign settings; they do not change the small numeric comparison.
@@ -244,7 +244,7 @@ See [the site build guide](documentation.md) for navigation, screenshots and bro
 Update the relevant guide when behavior or commands change. Record the
 environment, checks and remaining gaps in [validation and limits](status.md).
 Summarize user-visible changes in the [changelog](changelog.md). Link to
-migration or recovery instructions when existing deployments need attention.
+recovery instructions when existing deployments need attention.
 Keep private run IDs, logs, credentials and local rates out of release notes.
 
 The offline checker covers README, root agent guidance, docs, and fixture

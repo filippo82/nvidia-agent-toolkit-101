@@ -1,4 +1,4 @@
-"""The native YAML remains authoritative across conversion, build and lifecycle commands."""
+"""The native YAML remains authoritative across configuration, build and lifecycle commands."""
 
 import json
 import sys
@@ -12,7 +12,6 @@ import yaml
 
 from agent_stack import cli, nemoclaw
 from agent_stack.config import load, read_yaml, render, resolve
-from agent_stack.migration import migrate
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -183,47 +182,45 @@ def test_policy_edit_reuses_images_and_requires_apply(sources, tmp_path, monkeyp
         nemoclaw.deployment(cfg, out)
 
 
-@pytest.mark.parametrize("version", [1, 2])
-def test_migration(version, tmp_path, monkeypatch):
-    old = read_yaml(ROOT / f"tests/fixtures/schema{version}.yaml")
-    old["project"] = "workstation"
-    old["hermes"]["sandbox_name"] = "qa-test"
-    old["hermes"]["api_port"] = 8901
-    old["switchyard"]["llm_clients"]["nvidia"]["base_url"] = "https://fixture.invalid/v1"
-    source = tmp_path / "config.local.yaml"
-    source.write_text(yaml.safe_dump(old))
+def test_configure_separate_project(sources, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    native, toolkit = sources
+    native["metadata"]["name"] = "toolkit-next"
+    native["spec"]["gateway"]["target"]["docker"]["port"] = 17672
+    sandbox = native["spec"]["sandboxes"]["toolkit-hermes"]
+    sandbox["harness"]["settings"]["interfaces"]["api"]["port"] = 8643
+    toolkit["switchyard"]["routes"]["routed"]["confidence_threshold"] = 0.7
+    Path("nemoclaw.local.yaml").write_text(yaml.safe_dump(native))
+    Path("toolkit.local.yaml").write_text(yaml.safe_dump(toolkit))
     argv = [
         "agent-stack",
         "--config",
-        "qa.local.yaml",
+        "nemoclaw.local.yaml",
         "--toolkit",
-        "rates.local.yaml",
-        "migrate",
-        "--from",
-        str(source),
+        "toolkit.local.yaml",
+        "configure",
     ]
     monkeypatch.setattr(sys, "argv", argv)
     cli.main()
-    cfg = load(tmp_path / "qa.local.yaml", tmp_path / "rates.local.yaml")
-    assert cfg.project == ("workstation-nc" if version == 1 else "workstation")
-    assert cfg.hermes.api_port == 8901
-    assert cfg.hermes.sandbox_name == "qa-test"
-    assert cfg.switchyard == old["switchyard"]
-    assert read_yaml(source) == old and not (tmp_path / ".runtime").exists()
-    with pytest.raises(ValueError, match="overwrite"):
-        migrate(source, tmp_path / "new.yaml", tmp_path / "rates.local.yaml")
-    assert not (tmp_path / "new.yaml").exists()
+    out = tmp_path / ".runtime/nemoclaw/toolkit-next"
+    preview = read_yaml(out / "deployment.preview.yaml")
+    assert preview["metadata"]["name"] == "toolkit-next"
+    assert preview["spec"]["gateway"]["target"]["docker"]["port"] == 17672
+    settings = preview["spec"]["sandboxes"]["toolkit-hermes"]["harness"]["settings"]
+    assert settings["interfaces"]["api"]["port"] == 8643
+    router = tomllib.loads((out / "settings/switchyard.toml").read_text())
+    assert router["routes"]["routed"]["confidence_threshold"] == 0.7
+    assert not (out.parent / "agent-toolkit-101").exists()
 
 
-def test_migration_rejects_untranslated_overrides(tmp_path):
-    old = read_yaml(ROOT / "tests/fixtures/schema1.yaml")
-    old["native"] = {"policy": "custom.yaml"}
-    source = tmp_path / "config.yaml"
-    source.write_text(yaml.safe_dump(old))
-    with pytest.raises(ValueError, match="overrides"):
-        migrate(source, tmp_path / "new.yaml", tmp_path / "toolkit.yaml")
-    assert list(tmp_path.iterdir()) == [source]
+def test_missing_or_invalid_agent_config(tmp_path):
+    path = tmp_path / "nemoclaw.yaml"
+    with pytest.raises(ValueError, match="docs/first-run.md"):
+        load(path)
+    path.write_text("kind: InvalidConfig\n")
+    with pytest.raises(ValueError, match="nemoclaw.yaml.example"):
+        load(path, ROOT / "toolkit.yaml.example")
+    assert not (tmp_path / ".runtime").exists()
 
 
 def test_stopped_workload_resumes_before_plan_only_for_applied_inputs(

@@ -38,7 +38,7 @@ Before your **first build**, enter [per-model prices](configuration.md#prices)
 for both actual model IDs if you have reliable rates. Leave `models: {}`
 when rates are unavailable. Missing cost is unknown, never zero. A later
 change to rates or routes changes the agent image. Preserve existing work
-and use a [separate deployment](migration.md#separate-projects) for that change.
+and use a [separate deployment](configuration.md#separate-projects) for that change.
 
 Complete [deployment](first-run.md#configure-hosted-inference), exit interactive
 Hermes, and ensure the evaluation workspace is idle. Review [evaluation
