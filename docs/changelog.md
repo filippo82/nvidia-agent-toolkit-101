@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Install NemoClaw](install.md#run-the-installer) without a GitHub login.
+  The installer retrieves public attestations anonymously and verifies both
+  the checksum list and release archive with GitHub CLI.
 - [List local NemoClaw versions](cleanup.md#find-installed-nemoclaw-versions)
   with `bash scripts/cleanup.sh --list-nemoclaw`. Uninstalling a verified
   bundle also removes its exact universal fish PATH entry.

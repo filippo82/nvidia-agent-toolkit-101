@@ -44,7 +44,7 @@ def checkout(tmp_path, monkeypatch):
     monkeypatch.setenv("NVIDIA_API_KEY", "private-marker")
     stub(tools, "uname", 'if [ "$1" = -s ]; then echo Linux; else echo x86_64; fi')
     stub(tools, "getconf", 'echo "glibc 2.39"')
-    stub(tools, "gh", 'echo "$NVIDIA_API_KEY" >&2')
+    stub(tools, "gh", 'test "$*" = "attestation verify --help"; echo "  --bundle string"')
     for name in ("git", "uv", "sha256sum", "pasta", "curl"):
         stub(tools, name, "exit 0")
     stub(tools, "ss", 'echo "LISTEN 0 10 127.0.0.1:8090 0.0.0.0:*"')
@@ -108,7 +108,8 @@ def test_preflight_runs_before_setup(checkout):
     checks = preflight(checkout, "--context", "colima-toolkit", expected=int(os.getuid() == 0))
     assert checks["port-8090"] == "WARN"
     assert checks["docker"] == checks["storage"] == checks["resources"] == "PASS"
-    stub(checkout / "bin", "gh", "exit 1")
+    assert checks["gh"] == "PASS" and "github" not in checks
+    stub(checkout / "bin", "gh", 'echo "attestation verify --bundle-from-oci"')
     assert preflight(checkout, "--context", "colima-toolkit", expected=1)["gh"] == "FAIL"
     assert not (checkout / ".env").exists()
     assert not (checkout / ".runtime").exists()

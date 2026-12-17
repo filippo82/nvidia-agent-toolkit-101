@@ -18,10 +18,11 @@ quality and provider charges still need separate verification.
 ## What the checks cover
 
 - **Installation.** The [installer](install.md#run-the-installer) verified
-  release attestations and the archive checksum on Apple Silicon. A second
-  invocation preserved the existing installation. Linux tests simulate
-  archive selection for x86_64 and ARM64 and reject invalid checksums or
-  failed attestations.
+  release attestations and the archive checksum on Apple Silicon. The
+  anonymous download and verification steps also passed against the real
+  Apple Silicon release with a signed-out GitHub CLI. This check stopped
+  before extraction. Offline tests cover invalid checksums, failed
+  attestations, rate limits and preserving existing installations.
 - **Agent and sandbox.** NemoClaw 0.1.0 managed OpenShell 0.1.10 and
   Hermes 1.0.4 with Relay 0.11.0 and Switchyard 0.4.0. The Colima check
   exercised both routes, terminal tools and a denied network request.

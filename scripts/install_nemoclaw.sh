@@ -8,7 +8,8 @@ if [[ $# == 1 && ( $1 == --help || $1 == -h ) ]]; then
     exit 0
 fi
 
-pin="$(dirname "$0")/../src/agent_stack/nemoclaw.version"
+scripts=$(cd "$(dirname "$0")" && pwd)
+pin="$scripts/../src/agent_stack/nemoclaw.version"
 tag="v$(<"$pin")"
 if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     echo "Expected an exact release number in $pin" >&2
@@ -46,7 +47,7 @@ if [[ -e "$dest" || -L "$dest" ]]; then
     exit 1
 fi
 
-for tool in curl gh awk tar; do
+for tool in curl gh uv awk tar; do
     command -v "$tool" >/dev/null || { echo "Missing required command: $tool" >&2; exit 1; }
 done
 
@@ -54,21 +55,28 @@ mkdir -p "$parent"
 work=$(mktemp -d "$parent/.install.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 cd "$work"
-printf 'Downloading %s\n' "$archive"
-curl -fL "$release/$archive" -o "$archive"
-curl -fL "$release/SHA256SUMS" -o SHA256SUMS
+# Keep public installation independent of the user's GitHub account and curl config.
+unset GH_TOKEN GITHUB_TOKEN GH_ENTERPRISE_TOKEN GITHUB_ENTERPRISE_TOKEN GH_HOST
+export GH_CONFIG_DIR="$work/gh" GH_PROMPT_DISABLED=1 GH_NO_UPDATE_NOTIFIER=1
+verify_provenance() {
+    uv run --no-project --no-build --script "$scripts/fetch_attestations.py" "$1" > provenance.jsonl
+    gh attestation verify "$1" --repo NVIDIA/NemoClaw --bundle provenance.jsonl
+}
 
-gh attestation verify SHA256SUMS --repo NVIDIA/NemoClaw
+curl -q -fL --proto '=https' "$release/SHA256SUMS" -o SHA256SUMS
+verify_provenance SHA256SUMS
 awk -v name="$archive" '$2 == name {print; n++} END {if (n != 1) exit 1}' SHA256SUMS > selected.sum || {
     echo "Expected exactly one checksum for $archive in SHA256SUMS." >&2
     exit 1
 }
+printf 'Downloading %s\n' "$archive"
+curl -q -fL --proto '=https' "$release/$archive" -o "$archive"
 if [[ "$platform" == darwin_arm64 ]]; then
     shasum -a 256 --check selected.sum
 else
     sha256sum --check selected.sum
 fi
-gh attestation verify "$archive" --repo NVIDIA/NemoClaw
+verify_provenance "$archive"
 
 # Verify the extracted CLI before creating the final version directory.
 tar -xzf "$archive"

@@ -58,7 +58,6 @@ See the [script reference](reference.md#setup-scripts) for JSON and exit codes.
 | --- | --- |
 | Platform, account or glibc | Check [supported hosts](getting-started.md#deployment-host-guides). Use a normal user with a writable home and checkout. |
 | Git, uv, curl, tar, awk, SHA-256 tools or GitHub CLI | Follow [Mac command-line tools](mac.md#install-the-command-line-tools) or [Ubuntu host tools](ubuntu.md#install-host-tools) for either Linux engine. Verify `uv --version` in this terminal. |
-| GitHub sign-in | For a new bundle, run `gh auth login --hostname github.com --web` and verify with `gh auth status`. Over SSH, complete the device challenge in your laptop browser. |
 | No engine or missing Docker context | Choose [Colima](mac.md#option-a-using-colima), [Docker Desktop](mac.md#option-b-using-docker-desktop), [Ubuntu Docker](ubuntu.md) or [Ubuntu Podman](podman.md). |
 | Docker socket, version, Buildx or image store | [Check the Mac engine](mac.md#verify-either-engine), [fix Homebrew Buildx](mac.md#fix-buildx-discovery) or [verify Ubuntu Docker](ubuntu.md#verify-docker). Reconnect after a group change. |
 | Podman socket, pasta or private IPv4 | Check the [rootless user service](podman.md#enable-the-user-socket) and [network prerequisites](podman.md#install-packages). |
@@ -86,8 +85,9 @@ before upgrading. If you already installed this release from a verified bundle, 
 
 Review `release-evidence.json` on the release page as described in
 [NVIDIA’s verification procedure](https://docs.nvidia.com/nemoclaw/v1/install).
-Run `gh auth status` on the deployment host. If you need to sign in, run
-`gh auth login --hostname github.com --web` and follow the prompts.
+**No GitHub account, token or organization sign-in is required.** The
+installer downloads the release and its public attestations anonymously.
+Leave any existing GitHub CLI login in place.
 
 From the repository root, run the [installer](../scripts/install_nemoclaw.sh)
 as your normal user. The same command works from zsh, Bash and fish.
@@ -97,8 +97,16 @@ bash scripts/install_nemoclaw.sh
 ```
 
 The script selects the Apple Silicon, Linux x86_64 or Linux ARM64 archive.
-It verifies GitHub attestations for both the checksum list and the archive,
-checks the SHA-256 digest and confirms the CLI version. It installs under
+It first verifies the signed checksum list. It then downloads the archive,
+checks its SHA-256 digest and verifies its signature before extraction.
+For each file, [the helper](../scripts/fetch_attestations.py) retrieves
+[public attestations](https://docs.github.com/en/rest/repos/attestations#list-attestations)
+by digest. GitHub CLI verifies the local bundles against `NVIDIA/NemoClaw`
+using [`gh attestation verify --bundle`](https://cli.github.com/manual/gh_attestation_verify).
+The first run may download Python 3.13 and a pinned Snappy decoder through
+`uv` for this step. This runs independently of the project's Python environment.
+
+The script confirms the CLI version and installs under
 `~/.local/opt/nemoclaw/v0.1.0/` and leaves your shell settings unchanged.
 Keep the hidden `.agent-toolkit-101.manifest` in that directory. It records
 the verified bundle contents for [optional uninstallation](cleanup.md#optional-nemoclaw-removal).
@@ -181,14 +189,18 @@ and Git revision before continuing. Keep the committed lockfile unchanged.
 - **Missing command or wrong version.** Run `type -a nemoclaw` to check for
   aliases and older installations. Confirm that you added the directory
   ending in `/bin` for this host, then repeat the verification commands.
-- **Checksum or attestation failure.** Stop and check the selected release
-  and GitHub authentication. Never skip either verification. After fixing
-  the problem, rerun `bash scripts/install_nemoclaw.sh`.
-- **HTTP 403 with SAML enforcement.** Follow the private authorization link
-  printed by GitHub CLI and sign in through your organization’s identity
-  provider. Review the GitHub CLI access request. If approval is unavailable,
-  contact the organization administrator. See [GitHub’s OAuth and SSO guidance](https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps).
-  Once authorized, rerun the installer.
+- **GitHub public API rate limit.** GitHub [limits anonymous requests by IP address](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#primary-rate-limit-for-unauthenticated-users).
+  A shared network can exhaust its quota. Wait until the printed UTC reset
+  time and rerun `bash scripts/install_nemoclaw.sh`.
+- **GitHub CLI asks for SSO.** Confirm you are running this checkout's
+  installer. Older scripts and direct `gh attestation verify` commands
+  without `--bundle` can use your signed-in account. Check that
+  `gh attestation verify --help` lists `--bundle`. Upgrade GitHub CLI if
+  that option is missing.
+- **Checksum or attestation failure.** Stop. Check the release version and
+  HTTPS access to GitHub's API, release assets, attestation storage, Sigstore
+  and PyPI. Never skip either verification. After fixing the problem, rerun
+  `bash scripts/install_nemoclaw.sh`.
 - **macOS blocks the archive.** Follow the signed package instructions in
   [NVIDIA’s guide](https://docs.nvidia.com/nemoclaw/v1/install). Use the
   package’s installation path when checking the executable.

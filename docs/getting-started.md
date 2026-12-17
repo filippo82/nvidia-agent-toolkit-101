@@ -18,7 +18,7 @@ can run it without uv, Docker, Podman, Python, NemoClaw or an inference key.
 | When | Requirements |
 | --- | --- |
 | Before cloning | Normal user with a writable home, Git, Bash and outbound HTTPS. For a fresh Mac run `xcode-select --install` and wait for completion. On fresh Ubuntu run `sudo apt-get update` then `sudo apt-get install -y git ca-certificates`. |
-| Preflight · host tools | Apple Silicon macOS or Linux x86_64/ARM64 with glibc 2.35+. Install uv, curl, tar, awk and SHA-256 tools. Use a recent GitHub CLI with attestation verification for the NemoClaw installer. The platform guides cover these steps. |
+| Preflight · host tools | Apple Silicon macOS or Linux x86_64/ARM64 with glibc 2.35+. Install uv, curl, tar, awk and SHA-256 tools. The NemoClaw installer uses GitHub CLI with `gh attestation verify --bundle`. No GitHub account is required. The platform guides cover these steps. |
 | Preflight · one engine | A running local engine accessible without sudo. Choose Docker **or** Podman. Docker needs Engine 28+, Buildx and local repository digests. Podman needs a rootless Linux 5+ API, pasta and private IPv4 on the default interface. |
 | After preflight | Install the [NemoClaw bundle](install.md#install-nemoclaw) including OpenShell and OpenTofu, put it on PATH and prepare the locked Python environment. |
 | Before deploying | NVIDIA account, key and quota for [both hosted models](first-run.md#configure-hosted-inference). Hosted inference needs no local GPU or model downloads. |
@@ -29,7 +29,8 @@ These are planning estimates. Leave room for the OS, image layers, build cache
 and reports. Check the engine's storage separately if the checkout is on another
 filesystem. Only install system packages on a machine you administer.
 
-Allow HTTPS to GitHub and release assets, package repositories, Docker Hub,
+Allow HTTPS to GitHub, its API, release assets and attestation storage,
+Sigstore, package repositories, Docker Hub,
 GHCR, Quay and the selected inference provider. Keep [local ports](reference.md#ports-and-environment)
 8090, 8642 and 17671 available for the dashboard, API forward and gateway.
 The optional standalone documentation preview uses 8091.

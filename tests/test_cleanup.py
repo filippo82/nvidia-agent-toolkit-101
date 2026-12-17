@@ -56,7 +56,7 @@ def invoke(tmp_path, monkeypatch, capsys):
 
 
 @pytest.fixture
-def installed(tmp_path, monkeypatch, invoke):
+def installer(tmp_path, monkeypatch, invoke):
     # Build a tiny local archive. Exercise the real installer and checksum tools.
     assert cleanup.TAG == "v" + nemoclaw.BUNDLE
     name = (
@@ -73,11 +73,63 @@ def installed(tmp_path, monkeypatch, invoke):
         tar.add(tmp_path / "dist", arcname="dist")
     checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
     (tmp_path / "SHA256SUMS").write_text(f"{checksum}  {archive.name}\n")
-    executable(tmp_path / "curl", 'cp "$HOME/${2##*/}" .')
-    executable(tmp_path / "gh", 'test "$1 $2" = "attestation verify"')
+    executable(
+        tmp_path / "curl",
+        """
+test "$1" = -q && test "$4" = '=https' || exit 1
+test "$5" = "https://github.com/NVIDIA/NemoClaw/releases/download/$TAG/$7"
+cp "$HOME/$7" .
+""",
+    )
+    executable(
+        tmp_path / "uv",
+        """
+test "$1 $2 $3 $4" = "run --no-project --no-build --script"
+test -f "$5" && test -f "$6" || exit 1
+test -z "${GH_TOKEN-}${GITHUB_TOKEN-}"
+echo "$6"
+""",
+    )
+    executable(
+        tmp_path / "gh",
+        """
+test -z "${GH_TOKEN-}${GITHUB_TOKEN-}"
+test "$GH_CONFIG_DIR" = "$PWD/gh"
+test "$1 $2" = "attestation verify"
+test "$4 $5 $6" = "--repo NVIDIA/NemoClaw --bundle"
+test "$(cat "$7")" = "$3"
+echo "$3" >> "$HOME/verified"
+test "$3" != "${REJECT-}"
+""",
+    )
+    monkeypatch.setenv("TAG", cleanup.TAG)
+    monkeypatch.setenv("GH_TOKEN", "private-marker")
+    monkeypatch.setenv("GITHUB_TOKEN", "private-marker")
     monkeypatch.setenv("PATH", f"{tmp_path}:/usr/bin:/bin")
-    subprocess.run(["bash", ROOT / "scripts/install_nemoclaw.sh"], check=True)
+    return ["bash", ROOT / "scripts/install_nemoclaw.sh"], archive
+
+
+@pytest.fixture
+def installed(tmp_path, installer):
+    cmd, archive = installer
+    subprocess.run(cmd, check=True)
+    assert (tmp_path / "verified").read_text().splitlines() == ["SHA256SUMS", archive.name]
     return tmp_path / ".local/opt/nemoclaw" / cleanup.TAG
+
+
+@pytest.mark.parametrize("failure", ["checksum", "list", "archive"])
+def test_installer_fails_closed(tmp_path, installer, monkeypatch, failure):
+    cmd, archive = installer
+    if failure == "checksum":
+        archive.write_bytes(b"invalid")
+    else:
+        monkeypatch.setenv("REJECT", "SHA256SUMS" if failure == "list" else archive.name)
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "private-marker" not in result.stdout + result.stderr
+    assert not (tmp_path / ".local/opt/nemoclaw" / cleanup.TAG).exists()
+    checked = (tmp_path / "verified").read_text().splitlines()
+    assert checked == (["SHA256SUMS", archive.name] if failure == "archive" else ["SHA256SUMS"])
 
 
 def test_uninstall_only_marked_bundle(installed, invoke):

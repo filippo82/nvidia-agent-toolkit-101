@@ -100,12 +100,9 @@ host_checks() {
     if [[ -n ${SSH_CONNECTION:-} ]] && ! have tmux; then
         report WARN tmux "Install tmux for persistent SSH sessions. See docs/remote.md."
     fi
-    if gh attestation verify --help >/dev/null 2>&1; then
-        report PASS gh "GitHub CLI supports attestation verification"
-        if GH_PROMPT_DISABLED=1 gh auth status --hostname github.com >/dev/null 2>&1; then
-            report PASS github "Signed in to github.com"
-        else report WARN github "Before downloading the bundle run gh auth login --hostname github.com --web."; fi
-    else report FAIL gh "Install or upgrade GitHub CLI for gh attestation verify. See $guide."; fi
+    if gh attestation verify --help 2>/dev/null | grep -Eq -- '--bundle([[:space:]]|=)'; then
+        report PASS gh "GitHub CLI supports local attestation bundles. No GitHub login needed."
+    else report FAIL gh "Install or upgrade GitHub CLI for gh attestation verify --bundle. See $guide."; fi
 
     free=$(df -Pk . 2>/dev/null | awk 'NR==2 {print $4}' 2>/dev/null)
     if [[ $free =~ ^[0-9]+$ ]] && (( free >= 40*1024*1024 )); then

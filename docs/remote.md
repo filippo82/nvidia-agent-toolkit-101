@@ -103,8 +103,7 @@ If the connection drops, reattach first. Starting a second evaluation could
 interfere with the same workspace. A server reboot also ends tmux sessions.
 
 1. In tmux run `cd "$HOME/nvidia-agent-toolkit-101"` and [install NemoClaw](install.md#install-nemoclaw). Use the server's Linux bundle.
-   If you need a browser for GitHub CLI authorization, open the displayed
-   device URL on your own computer and enter the code from the server.
+   The installer verifies the public release without GitHub credentials on the server.
 2. Follow [first deployment](first-run.md) on the server. Create `.env` there
    with restricted permissions. Do not upload your laptop's credentials.
 3. As soon as `agent-stack up --web` prints the dashboard URL, use Terminal 2 below.
