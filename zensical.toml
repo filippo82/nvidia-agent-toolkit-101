@@ -2,6 +2,7 @@
 site_name = "NVIDIA Agent Toolkit 101"
 site_description = "Learn NVIDIA Agent Toolkit by deploying and inspecting a sandboxed Hermes agent."
 repo_url = "https://github.com/filippo82/nvidia-agent-toolkit-101"
+copyright = 'Made with ❤️ in Zurich, Switzerland. Docs built with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>.'
 extra_css = ["assets/guide.css"]
 extra_javascript = ["assets/viewer.js"]
 nav = [
@@ -40,6 +41,7 @@ nav = [
 ]
 
 [project.extra]
+generator = false
 # Set to the published HTTPS URL when the Brev Launchable is ready.
 brev_launchable_url = ""
 
