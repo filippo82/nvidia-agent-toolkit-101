@@ -50,23 +50,6 @@ Record the printed Git revision with your deployment notes. To repeat the same
 setup elsewhere, check out that revision in a fresh clone before installing.
 Use `git switch --detach COMMIT`, replacing `COMMIT` with the full recorded hash.
 
-**Private repository access** — until the repository is public, an anonymous
-clone may return “Repository not found”. Install GitHub CLI using the platform
-guide for [Mac](mac.md#install-the-command-line-tools) or [Ubuntu](ubuntu.md#install-host-tools),
-then use an authorized account on the deployment host.
-
-```sh
-cd "$HOME"
-gh auth login --hostname github.com --git-protocol https --web
-gh repo clone filippo82/nvidia-agent-toolkit-101
-cd nvidia-agent-toolkit-101
-git rev-parse HEAD
-```
-
-For SSH, complete the device challenge in your local browser. Keep tokens out
-of clone URLs. Public cloning and GitHub authentication for release verification
-are separate steps.
-
 ## Run preflight before installing
 
 From the repository root, run the following as your regular user.
@@ -103,3 +86,6 @@ most extensively tested path. Check [validation status](status.md) for coverage.
 For documentation alone, [preview the guides](documentation.md) with Git and uv.
 For an offline report tour after engine setup, follow the
 [sample path](routing.md#open-the-sample) without an inference account.
+
+To see what stays on disk and how to remove it, read
+[Shutdown, teardown and uninstall](cleanup.md) before deploying.

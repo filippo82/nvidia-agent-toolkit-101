@@ -26,6 +26,7 @@ was a separate application framework.
 | Inspect a running deployment | [Verify the stack](first-run.md#start-and-check-readiness) · [Talk to Hermes](hermes.md) |
 | Control network and disk access | [NemoClaw Agent Configs](agent-configs.md) · [Sandbox policies](policies.md) |
 | Change settings or recover | [Configuration](configuration.md) · [Commands](reference.md) · [Operations](operations.md) |
+| Stop the stack or remove it | [Shutdown, teardown and uninstall](cleanup.md) |
 
 ## Use cases
 

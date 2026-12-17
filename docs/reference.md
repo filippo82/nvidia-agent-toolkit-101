@@ -28,6 +28,7 @@ from outside the checkout. Add `--help` to any helper for its options.
 | [install_nemoclaw.sh](../scripts/install_nemoclaw.sh) | Verify and install the pinned release. Refuses to overwrite an existing directory. Use `--show-path` to retrieve shell instructions. |
 | [init_config.py](../scripts/init_config.py) | Defaults to Docker. Use the explicit engine and endpoint from preflight. Create missing default files once. Stop on conflicting selections. |
 | [verify_deployment.sh](../scripts/verify_deployment.sh) | Check status and retrieve both policies for the default config files. Inspect the grants manually. For alternative config names use [the native commands](policies.md#review-apply-and-verify). |
+| [cleanup.sh](../scripts/cleanup.sh) | Read-only inventory by default. Use `--list-nemoclaw` for [local versions](cleanup.md#find-installed-nemoclaw-versions). Preview one of `--stop`, `--destroy`, `--remove-images` or `--uninstall-nemoclaw`. See [shutdown and uninstall](cleanup.md) for `--apply`, confirmations and JSON output. |
 
 For automation, `bash scripts/preflight_checks.sh --engine docker --json` emits
 an object containing `engine`, `checks` (each with `check`, `status`, `message`)
@@ -58,7 +59,7 @@ installation and interactive logins to the operator. Ansible is planned.
 | `eval --resume artifacts/RUN_ID` | Continue an eligible interrupted campaign with its saved settings | Original environment, matching data and no uncertain dispatch |
 | `report artifacts/RUN_ID` | Regenerate a report and index from saved evidence | No config, Docker, key or live requests |
 | `down` | Stop viewer and idle sandbox, retain gateway and data | Original project and engine |
-| `destroy --confirm DEPLOYMENT_UID` | Export, verify and request workload removal | [Explicit removal procedure](operations.md#explicit-removal) |
+| `destroy --confirm DEPLOYMENT_UID [--skip-backup]` | Remove a workload with a verified export by default. Only skip the export for disposable data. | [Explicit removal procedure](operations.md#explicit-removal) |
 
 `--smoke`, `--suite` and `--resume` are mutually exclusive.
 For a new coding campaign, `--split pilot` selects 20 tasks with one attempt
@@ -116,7 +117,7 @@ Use `podman --url SOCKET` for direct commands.
 | Host Python | 3.13 selected by uv |
 | Docker | Server 28+ with digest support, prefer fresh 29+ |
 | Podman | Experimental native Linux 5+ with a rootless API, pasta and private IPv4 |
-| NemoClaw | 0.1.0 bundle, v1 workflow, `nemoclaw.nvidia.com/v1alpha1` |
+| NemoClaw | [0.1.0 bundle](../src/agent_stack/nemoclaw.version), v1 workflow, `nemoclaw.nvidia.com/v1alpha1` |
 | OpenShell | 0.1.10 supplied by the bundle |
 | Fabric | `1b200fa125a43168538a234be079c8510d75ccfb` |
 | Hermes | 1.0.4 at `3158e0779add50282a6fa69e16e4eb2a26a9a623` |

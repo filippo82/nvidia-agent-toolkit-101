@@ -115,9 +115,13 @@ then reconnect. Do not overwrite Fabric state with an old sandbox tree.
 
 ### Explicit removal
 
+Follow the [teardown guide](cleanup.md#reset) for the full procedure.
+The cleanup helper also stops the dashboard after successful destruction.
+The direct command below leaves the dashboard running.
+
 This is an irreversible workload operation. It is unnecessary for routine
-shutdown. Only use it when retiring a specific deployment after verifying
-your backups. The original configuration, images and an idle running workload
+shutdown. Verify backups of any data you need before retiring the deployment.
+The original configuration, images and an idle running workload
 must still be available. Read the deployment UID from the intended project
 and compare it with `metadata.uid` in `deployment.yaml`.
 
@@ -127,10 +131,16 @@ cat .runtime/nemoclaw/agent-toolkit-101/uid
 
 The removal command is `uv run agent-stack destroy --confirm DEPLOYMENT_UID`.
 Replace the final argument manually with that exact UID. It plans removal,
-downloads another private export and compares regular-file SHA-256 hashes
+downloads a private export and compares regular-file SHA-256 hashes
 before requesting destruction. Missing or changed files block it. Persistent
 storage can remain. See [NemoClaw retention](https://docs.nvidia.com/nemoclaw/v1/usage).
 The destructive command has not been tested end to end.
+
+For a disposable sandbox, `uv run agent-stack destroy --confirm DEPLOYMENT_UID --skip-backup`
+permanently discards the workload without creating or verifying a new export.
+It still requires the same applied configuration and a running, idle sandbox.
+See [the cleanup helper](cleanup.md#retire-the-workload) for a preview and
+automatic dashboard shutdown.
 
 ## Credentials and artifacts
 

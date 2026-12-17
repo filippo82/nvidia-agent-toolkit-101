@@ -26,9 +26,16 @@ def stub(directory, name, body):
 def checkout(tmp_path, monkeypatch):
     scripts = tmp_path / "scripts"
     scripts.mkdir()
-    for pattern in ("*.example", "scripts/*.sh", "scripts/init_config.py"):
+    for pattern in (
+        "*.example",
+        "scripts/*.sh",
+        "scripts/init_config.py",
+        "src/agent_stack/nemoclaw.version",
+    ):
         for source in ROOT.glob(pattern):
-            shutil.copy(source, tmp_path / source.relative_to(ROOT))
+            dest = tmp_path / source.relative_to(ROOT)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(source, dest)
     tools = tmp_path / "bin"
     tools.mkdir()
     monkeypatch.setenv("PATH", f"{tools}:/usr/bin:/bin")
@@ -263,3 +270,13 @@ def test_install_preserves_existing_bundle(checkout):
     result = run(checkout, "install_nemoclaw.sh", "--show-path")
     assert result.returncode == 0
     assert "dist/linux_amd64/bin" in result.stdout
+
+
+def test_installer_uses_release_pin(checkout):
+    pin = checkout / "src/agent_stack/nemoclaw.version"
+    pin.write_text("5.6.7\n")
+    result = run(checkout, "install_nemoclaw.sh", "--show-path")
+    assert result.returncode == 0
+    assert result.stdout.count("nemoclaw/v5.6.7/dist/linux_amd64/bin") == 2
+    pin.write_text("../elsewhere\n")
+    assert run(checkout, "install_nemoclaw.sh", "--show-path").returncode == 1

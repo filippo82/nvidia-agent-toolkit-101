@@ -5,15 +5,19 @@ import os
 import platform
 import re
 import subprocess
+import sys
 import uuid
 from copy import deepcopy
+from pathlib import Path
 
 import yaml
 
 from agent_stack.config import check_bundle_schema, digest, runtime_dir
 from agent_stack.report_storage import atomic_text
 
-BUNDLE = "0.1.0"
+BUNDLE = Path(__file__).with_name("nemoclaw.version").read_text().strip()
+if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", BUNDLE):
+    raise ValueError("Expected an exact release number in nemoclaw.version")
 LOCAL_IMAGE = "local-agent@sha256:" + "0" * 64
 FABRIC = "1b200fa125a43168538a234be079c8510d75ccfb"
 HOME = "/sandbox/artifacts/.fabric/state/nvidia.fabric.hermes/main"
@@ -350,8 +354,6 @@ def verify_applied(cfg, out):
 
 
 def run_access(out, action, *args, **kwargs):
-    import sys
-
     env = os.environ.copy()
     env.pop("HERMES_API_KEY", None)
     env["AGENT_STACK_NC_DIR"] = str(out)
@@ -458,15 +460,23 @@ def dispatch(args, cfg, root):
                 raise ValueError(
                     f"Confirm the deployment with --confirm {(out / 'uid').read_text()}"
                 )
+            if stopped.exists():
+                raise ValueError("Resume the matching deployment before destroying it.")
             lifecycle("plan", out, os.environ, removing=True)
             run_access(out, "ready")
-            backup = root / "artifacts/backups" / f"{cfg.project}-{uuid.uuid4().hex}"
-            backup.mkdir(parents=True, mode=0o700)
-            subprocess.run(
-                [*osh(out), "sandbox", "download", name, "/sandbox", str(backup)], check=True
-            )
-            verify_backup(backup, out, name)
-            print(f"Verified private sandbox export: {backup}")
+            if args.skip_backup:
+                print(
+                    "WARNING: Destroying the workload without a new /sandbox backup.",
+                    file=sys.stderr,
+                )
+            else:
+                backup = root / "artifacts/backups" / f"{cfg.project}-{uuid.uuid4().hex}"
+                backup.mkdir(parents=True, mode=0o700)
+                subprocess.run(
+                    [*osh(out), "sandbox", "download", name, "/sandbox", str(backup)], check=True
+                )
+                verify_backup(backup, out, name)
+                print(f"Verified private sandbox export: {backup}")
             if lifecycle("destroy", out, os.environ).get("outcome") != "succeeded":
                 raise RuntimeError("NemoClaw did not confirm destruction")
             (out / "applied.json").unlink()

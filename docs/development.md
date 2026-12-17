@@ -98,12 +98,20 @@ keep the final source pins immutable.
 
 | Component | Compatibility to inspect |
 | --- | --- |
+| NemoClaw | [Release pin](../src/agent_stack/nemoclaw.version), included OpenShell and provider versions, CLI output, schema, archive layout and attestations |
 | Hermes | Full source commit, committed `uv.lock`, native API/response shapes, auxiliary hooks and callback guard |
 | Relay | Exact resolution in the chosen Hermes lockfile, plugin config/attestation, pricing and ATOF/ATIF shapes |
 | Switchyard plugin | Exact artifact release, supported library/platform, native algorithm schema and routing events |
 | OpenShell | Matching gateway, supervisor, runtime and helper CLI; provider, policy, lifecycle and forwarding behavior |
 | Gym | Full source commit, RemoteAgent response contract, resource-server verification and persistent-fleet API |
 | Host Python dependencies | [pyproject.toml](../pyproject.toml) constraints and [uv.lock](../uv.lock), without overriding Hermes's separate lockfile |
+
+For NemoClaw, run `bash scripts/cleanup.sh --list-nemoclaw --json` first.
+Keep any version needed by an existing deployment. Set the exact release
+number without the leading `v` in [nemoclaw.version](../src/agent_stack/nemoclaw.version).
+The installer, CLI, build fingerprint and cleanup helper read that same pin.
+Update the installation examples and component table with the release,
+then test installation and removal in an isolated home directory.
 
 Start with a planning prompt:
 
@@ -214,8 +222,8 @@ with secrets removed. Documentation and tests are contributions under the
 - Review the files, Git history and existing Actions logs for private material.
   Confirm the [Betterleaks check](../.github/workflows/checks.yaml) passed
   for the revision being released.
-- After the repository becomes public, [enable private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository).
-  Check that the repository's **Security → Advisories** page offers
+- Verify that [private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository)
+  is enabled. Check that the repository's **Security → Advisories** page offers
   **Report a vulnerability** to contributors. Keep the fallback in
   [SECURITY.md](../SECURITY.md) current.
 

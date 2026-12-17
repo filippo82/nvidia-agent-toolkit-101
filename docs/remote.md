@@ -143,6 +143,9 @@ and substitute `127.0.0.1:8091:127.0.0.1:8091` in the tunnel command.
 
 ## Finish and return
 
+If retiring the server, follow [teardown and uninstall](cleanup.md) in the
+SSH session while the sandbox is running and idle. For a pause, continue below.
+
 **Remote server.** Exit interactive Hermes first, let any evaluation finish and
 run `uv run agent-stack down` in the checkout. This retains the managed gateway,
 files and reports. Detach from tmux and log out. A rented machine may still incur

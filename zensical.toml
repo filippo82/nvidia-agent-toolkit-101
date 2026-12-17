@@ -20,6 +20,7 @@ nav = [
   { "Use the stack" = [
     { "Interactive Hermes" = "hermes.md" },
     { "Inspect and edit sandbox policies" = "policies.md" },
+    { "Shutdown, teardown and uninstall" = "cleanup.md" },
   ] },
   { "Use cases" = [
     { "Switchyard routing and cost" = "routing.md" },

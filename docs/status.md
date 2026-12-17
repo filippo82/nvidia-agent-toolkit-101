@@ -33,6 +33,11 @@ quality and provider charges still need separate verification.
   routes. Missing prices stayed unknown. The [dashboard sample](routing.md#open-the-sample)
   uses illustrative data. To collect your own evidence, follow the
   [comparison guide](routing.md#run-the-comparison).
+- **Cleanup.** [Teardown and uninstall](cleanup.md) tests use temporary
+  bundles and simulated engines. An isolated fish session verified that
+  removing one bundle preserves another version and unrelated PATH entries.
+  Live destruction, image removal and
+  uninstallation of the release bundle remain untested.
 - **Offline checks.** The [development checks](development.md#checks-and-review)
   cover configuration, grading, accounting and reports. Browser checks exercise
   search and navigation in the standalone guides and under the dashboard's

@@ -43,9 +43,8 @@ then [configure, build and verify](docs/first-run.md).
 ## Read the searchable guides
 
 With Git and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed,
-run these commands in a terminal. For a private checkout, follow the
-[access instructions](docs/getting-started.md#get-the-code). In an existing checkout,
-start at `uv sync`.
+run these commands in a terminal. If you already cloned the repository,
+open its directory and start with `uv sync --locked`.
 
 ```sh
 git clone https://github.com/filippo82/nvidia-agent-toolkit-101.git
@@ -66,7 +65,8 @@ stop the preview. No Docker, configuration or API keys are needed. You can also
 ## After deployment
 
 - [Talk to Hermes](docs/hermes.md) and [inspect sandbox policies](docs/policies.md).
-- [Operate, stop and recover the stack](docs/operations.md).
+- [Operate and recover the stack](docs/operations.md).
+- [Pause the stack, retire a deployment or uninstall NemoClaw](docs/cleanup.md).
 
 ## Use cases
 

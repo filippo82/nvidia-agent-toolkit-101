@@ -77,7 +77,9 @@ The toolkit uses [NemoClaw v0.1.0](https://github.com/NVIDIA/NemoClaw/releases/t
 for the v1 Agent Configs workflow. Its bundle includes the compatible OpenShell
 CLI, providers and OpenTofu. Keep the entire bundle together.
 
-If you already installed this release from a verified bundle, skip to
+The installer, CLI and cleanup helper share one [release pin](../src/agent_stack/nemoclaw.version).
+You can [list installed versions](cleanup.md#find-installed-nemoclaw-versions)
+before upgrading. If you already installed this release from a verified bundle, skip to
 [Verify the installation](#verify-the-installation).
 
 ### Run the installer
@@ -98,6 +100,8 @@ The script selects the Apple Silicon, Linux x86_64 or Linux ARM64 archive.
 It verifies GitHub attestations for both the checksum list and the archive,
 checks the SHA-256 digest and confirms the CLI version. It installs under
 `~/.local/opt/nemoclaw/v0.1.0/` and leaves your shell settings unchanged.
+Keep the hidden `.agent-toolkit-101.manifest` in that directory. It records
+the verified bundle contents for [optional uninstallation](cleanup.md#optional-nemoclaw-removal).
 
 Look for a checksum ending in `OK`, then `Installed nemoclaw 0.1.0` and two
 shell commands. Continue with [Put the bundle on PATH](#put-the-bundle-on-path).
@@ -130,7 +134,9 @@ bash scripts/install_nemoclaw.sh --show-path
 **Fish**
 
 Run the `fish_add_path ...` line printed under **Fish** once. Fish remembers
-the directory for the current session and future sessions.
+the directory for the current session and future sessions. The
+[uninstaller](cleanup.md#check-path-after-uninstall) removes this exact
+entry from the universal `fish_user_paths` variable.
 
 ### Verify the installation
 

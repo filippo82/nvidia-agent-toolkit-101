@@ -36,8 +36,17 @@ def main() -> None:
     mode = docs.add_mutually_exclusive_group()
     mode.add_argument("--port", type=int, default=8091, help="loopback preview port (default 8091)")
     mode.add_argument("--build-only", action="store_true", help="generate web/docs and exit")
-    destroy = sub.add_parser("destroy", help="export, verify and remove a managed workload")
+    destroy = sub.add_parser(
+        "destroy",
+        allow_abbrev=False,
+        help="remove a managed workload after a verified export by default",
+    )
     destroy.add_argument("--confirm", required=True, metavar="DEPLOYMENT_UID")
+    destroy.add_argument(
+        "--skip-backup",
+        action="store_true",
+        help="discard disposable sandbox data without downloading or verifying /sandbox",
+    )
     up = sub.add_parser("up", help="start the deployment")
     up.add_argument("--web", action="store_true", help="also serve the static report viewer")
     sub.add_parser("down", help="stop local services and retain deployment state")

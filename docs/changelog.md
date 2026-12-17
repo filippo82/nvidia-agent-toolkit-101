@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- [List local NemoClaw versions](cleanup.md#find-installed-nemoclaw-versions)
+  with `bash scripts/cleanup.sh --list-nemoclaw`. Uninstalling a verified
+  bundle also removes its exact universal fish PATH entry.
+- Preview and apply [shutdown, teardown and uninstall](cleanup.md) with
+  `scripts/cleanup.sh`. New installations record a manifest so the helper
+  can verify the NemoClaw bundle before removing it. Both `cleanup.sh --destroy`
+  and `agent-stack destroy` accept `--skip-backup` for disposable sandboxes.
 - Start deployments with `nemoclaw.yaml` and `toolkit.yaml`. The CLI now
   accepts only the two-file setup. See [separate projects](configuration.md#separate-projects)
   to try different settings without changing the default files.

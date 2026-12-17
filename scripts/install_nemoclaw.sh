@@ -8,7 +8,12 @@ if [[ $# == 1 && ( $1 == --help || $1 == -h ) ]]; then
     exit 0
 fi
 
-tag=v0.1.0
+pin="$(dirname "$0")/../src/agent_stack/nemoclaw.version"
+tag="v$(<"$pin")"
+if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "Expected an exact release number in $pin" >&2
+    exit 1
+fi
 case "$(uname -s)-$(uname -m)" in
     Darwin-arm64) platform=darwin_arm64 ;;
     Linux-x86_64) platform=linux_amd64 ;;
@@ -72,7 +77,25 @@ if [[ "$version" != "nemoclaw ${tag#v}" ]]; then
     echo "The extracted CLI did not report the expected version $tag." >&2
     exit 1
 fi
+
+# Record exactly what came from the verified archive, before publishing it.
+# Python setup happens later, so use the same host checksum tools as above.
+if [[ "$platform" == darwin_arm64 ]]; then
+    checksum=(shasum -a 256)
+else
+    checksum=(sha256sum)
+fi
+{
+    printf 'agent-toolkit-101 %s %s\n' "$tag" "$platform"
+    find dist -type d -print
+    find dist -type f -exec "${checksum[@]}" {} +
+    find dist -type l -print | while IFS= read -r link; do
+        target=$(readlink "$link")
+        printf 'link %s -> %s\n' "$link" "$target"
+    done
+} > .agent-toolkit-101.manifest
 mkdir "$dest"
 mv dist "$dest/"
+mv .agent-toolkit-101.manifest "$dest/"
 printf 'Installed %s in %s\n' "$version" "$dest/$bundle"
 show_path

@@ -236,6 +236,9 @@ before trying anything else.
 
 ## Stop and come back
 
+For [permanent removal](cleanup.md#reset), leave the sandbox running and idle
+so the helper can export your files. To pause and return later, run the following.
+
 ```sh
 uv run agent-stack down
 ```

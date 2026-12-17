@@ -122,10 +122,11 @@ validate it first. Restore selected user files through native OpenShell
 operations. Switching Git revisions cannot restore deleted state.
 
 The explicit `destroy --confirm DEPLOYMENT_UID` command requires the applied
-configuration and a running, idle workload. It previews removal, downloads
+configuration and a running, idle workload. By default it plans removal, downloads
 `/sandbox` to a new private backup folder, and checks regular files against
 remote SHA-256 hashes. Changed, missing or unreadable files stop teardown.
-This is a file export. It cannot guarantee a transactionally consistent live
+For disposable workloads, [`--skip-backup`](cleanup.md#retire-the-workload)
+omits the download and checksum checks. A file export cannot guarantee a transactionally consistent live
 database or restore gateway credentials. Make a separate consistent backup of
 important databases before destruction. Review [NemoClaw retention](https://docs.nvidia.com/nemoclaw/v1/usage)
 for remaining gateway storage and networks. Preserve the state directory.
