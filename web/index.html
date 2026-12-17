@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Toolkit · Routing results</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="./">AT<span>101</span></a><span>NVIDIA Agent Toolkit / evaluation viewer</span><a class="guide" href="docs/">Documentation</a></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">OBSERVE. ROUTE. MEASURE.</p><h1>What did routing change?</h1><p class="subtitle">Compare cost, task results, and time on the same work.</p></div><label>Evaluation<select id="runs"><option value="sample/report.json">Sample · illustrative data</option></select></label></section>
+    <p id="notice" class="notice">Loading report…</p>
+    <p id="update-status" class="update-status" role="status" aria-live="polite"></p>
+    <section id="evaluation-progress" class="evaluation-progress" hidden aria-label="Evaluation progress"></section>
+    <div id="runtime"></div>
+    <h2 id="comparison-title">Cost comparison</h2>
+    <section id="cards" class="cards" aria-live="polite"></section>
+    <section id="comparison-summary" class="comparison-summary" aria-label="Cost comparison coverage"></section>
+    <section class="panels">
+      <article aria-labelledby="spending-title">
+        <h2 id="spending-title">Estimated spending breakdown</h2>
+        <p>This section covers all recorded task attempts, including unsuccessful ones and attempts excluded from the comparison above. Missing calls may mean the full cost is higher.</p>
+        <div id="models" class="spending-groups"></div>
+        <p id="pricing"></p>
+        <section id="accounting" class="accounting" hidden aria-labelledby="accounting-title">
+          <h3 id="accounting-title">Why some cost estimates are incomplete</h3>
+          <p>These gaps affect recorded attempts. Comparisons with missing cost data are excluded from the savings estimate above.</p>
+          <ul id="gaps"></ul>
+          <details class="diagnostics"><summary>View technical details</summary><pre id="gap-details"></pre></details>
+        </section>
+      </article>
+      <article aria-labelledby="results-title">
+        <h2 id="results-title">Task results and time</h2>
+        <p>Passed means the attempt met its checks. Did not pass means it was evaluated but failed a check or exceeded its limits. Evaluation error means an execution or grading problem prevented a valid score. Attempts awaiting results have no valid score yet.</p>
+        <div id="quality"></div>
+        <p>Each task attempt is one execution under one model selection method; repeats count separately. Total recorded time adds the time across attempts, including unsuccessful attempts and waits. It is not an average and excludes grading time.</p>
+      </article>
+    </section>
+    <section id="campaign" class="tasks campaign" hidden aria-labelledby="campaign-title">
+      <div class="section-title"><h2 id="campaign-title">Results from automated task checks</h2></div>
+      <p class="panel-intro">The agent's output files and functions are checked against expected results. A task passes only when every required check passes and it finishes within its step and output limits.</p>
+      <div id="campaign-summary"></div><div id="campaign-groups"></div>
+    </section>
+    <section class="tasks task-comparison" aria-labelledby="tasks-title">
+      <div class="section-title"><h2 id="tasks-title">Compare individual tasks</h2><span id="run-id"></span></div>
+      <p class="panel-intro">See what the agent was asked to do and compare the two model selection methods on the same task. Expand a task for its instructions, individual attempts, and check results.</p>
+      <p class="panel-intro">Passed counts use evaluated attempts only. Spending adds all recorded attempts; average time includes unsuccessful attempts and waits, and excludes grading. No recorded result means the saved report has no result for that attempt.</p>
+      <div class="task-controls">
+        <label for="task-search">Find a task<input id="task-search" type="search" placeholder="Search task names or IDs"></label>
+        <label for="task-filter">Show<select id="task-filter"><option value="all">All tasks</option><option value="issues">Tasks with failures or missing results</option></select></label>
+      </div>
+      <p id="task-count" class="panel-intro" role="status"></p>
+      <div id="tasks"></div>
+    </section>
+    <footer>Hermes + embedded Relay + Switchyard inside OpenShell. Gym verifies results.<br>Configured-price estimates are not invoices. Small integration runs are not benchmark claims.</footer>
+  </main>
+  <script src="app.js"></script>
+  <script src="live.js"></script>
+</body>
+</html>

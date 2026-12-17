@@ -1,0 +1,52 @@
+# Copy to toolkit.yaml alongside nemoclaw.yaml.
+hermes:
+  source:
+    repository: https://github.com/NousResearch/hermes-agent.git
+    ref: 3158e0779add50282a6fa69e16e4eb2a26a9a623
+  relay_version: 0.11.0
+  switchyard_plugin_version: 0.4.0
+
+switchyard:
+  schema_version: 1
+  # Local client name for the provider selected by the native agent route.
+  client: nvidia
+  targets:
+    efficient:
+      id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+      llm_client: nvidia
+    capable:
+      id: nvidia/nemotron-3-ultra-550b-a55b
+      llm_client: nvidia
+  routes:
+    baseline:
+      id: showcase/baseline
+      type: passthrough
+      target: capable
+    routed:
+      id: showcase/routed
+      type: stage_router
+      capable_target: capable
+      efficient_target: efficient
+      picker: efficient_first
+      confidence_threshold: 0.5
+
+evaluation:
+  gym_repository: https://github.com/NVIDIA-NeMo/Gym.git
+  gym_ref: e9e3a4da48a7fe24180cb17d23bda36b8e7691c5
+  limit: 3
+  timeout_seconds: 180
+  # Aliases map to exact Switchyard route IDs in the Hermes API configuration.
+  conditions:
+    baseline: showcase/baseline
+    routed: showcase/routed
+
+# USD estimates, not NVIDIA API billing. Add your rates to enable cost comparisons.
+# Key by actual model ID, never by route alias. Missing rates remain unknown.
+pricing:
+  as_of: '2026-11-02'
+  source: user-configured
+  models: {}
+  # models:
+  #   nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:
+  #     input_per_million: 0.10
+  #     output_per_million: 0.30

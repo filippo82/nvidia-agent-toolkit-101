@@ -1,0 +1,62 @@
+[project]
+site_name = "NVIDIA Agent Toolkit 101"
+site_description = "Learn NVIDIA Agent Toolkit by deploying and inspecting a sandboxed Hermes agent."
+repo_url = "https://github.com/filippo82/nvidia-agent-toolkit-101"
+extra_css = ["assets/guide.css"]
+extra_javascript = ["assets/viewer.js"]
+nav = [
+  { "Welcome" = "index.md" },
+  { "Architecture and security" = "architecture.md" },
+  { "Getting started" = [
+    { "Prerequisites and clone" = "getting-started.md" },
+    { "Preflight and installation" = "install.md" },
+    { "Mac with Docker" = "mac.md" },
+    { "Ubuntu with Docker" = "ubuntu.md" },
+    { "Ubuntu with Podman" = "podman.md" },
+    { "Remote Ubuntu over SSH" = "remote.md" },
+    { "First deployment" = "first-run.md" },
+  ] },
+  { "Use the stack" = [
+    { "Interactive Hermes" = "hermes.md" },
+    { "Inspect and edit sandbox policies" = "policies.md" },
+  ] },
+  { "Use cases" = [
+    { "Switchyard routing and cost" = "routing.md" },
+    { "Evaluate with NeMo Gym" = "evaluation.md" },
+    { "Read the dashboard" = "dashboard.md" },
+  ] },
+  { "Reference" = [
+    { "Commands, ports and versions" = "reference.md" },
+    { "Configuration" = "configuration.md" },
+    { "NemoClaw Agent Configs" = "agent-configs.md" },
+    { "Migrate existing settings" = "migration.md" },
+    { "Operations and recovery" = "operations.md" },
+    { "Validation and limits" = "status.md" },
+  ] },
+  { "Contribute" = [
+    { "Development" = "development.md" },
+    { "Build the guides" = "documentation.md" },
+    { "Changelog" = "changelog.md" },
+  ] },
+]
+
+[project.extra]
+# Set to the published HTTPS URL when the Brev Launchable is ready.
+brev_launchable_url = ""
+
+[project.theme]
+custom_dir = "overrides"
+font = false
+features = ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"]
+
+[[project.theme.palette]]
+scheme = "default"
+media = "(prefers-color-scheme: light)"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+media = "(prefers-color-scheme: dark)"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"

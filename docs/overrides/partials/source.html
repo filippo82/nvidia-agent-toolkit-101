@@ -1,0 +1,14 @@
+{# Plain links keep the default repository widget from contacting GitHub on load. #}
+<div class="project-links">
+  <a href="{{ config.repo_url | e }}" target="_blank" rel="noopener noreferrer">
+    <span class="md-icon" aria-hidden="true">{% include ".icons/simple/github.svg" %}</span>
+    GitHub
+  </a>
+  {% if config.extra.brev_launchable_url %}
+    <a href="{{ config.extra.brev_launchable_url | e }}" target="_blank" rel="noopener noreferrer">
+      Brev Launchable
+    </a>
+  {% else %}
+    <span class="brev-preview">Brev Launchable <span>Coming soon</span></span>
+  {% endif %}
+</div>

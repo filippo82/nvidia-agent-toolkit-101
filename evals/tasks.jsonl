@@ -1,0 +1,3 @@
+{"id":"sum","question":"Use Python in your terminal to sum the squares of integers 1 through 20. Put only the integer answer inside \\boxed{} in your final reply.","expected_answer":"2870"}
+{"id":"csv","question":"In /sandbox/work/evaluation create a CSV containing columns item,amount and rows apple,7; pear,11; apple,5. Use Python to read it and compute the total amount for apple. Put the answer inside \\boxed{}.","expected_answer":"12"}
+{"id":"repair","question":"In /sandbox/work/evaluation create a Python function triangular(n) returning sum(1..n). Add and run assertions for n=0, n=1, n=10. Then report triangular(100) inside \\boxed{}.","expected_answer":"5050"}

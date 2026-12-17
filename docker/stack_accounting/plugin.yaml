@@ -1,0 +1,8 @@
+name: stack-accounting
+version: "0.2.0"
+description: "Record auxiliary usage for offline evaluation accounting."
+provides_hooks:
+  - pre_auxiliary_call
+  - post_auxiliary_call
+  - pre_approval_request
+  - on_session_end

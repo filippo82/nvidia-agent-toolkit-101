@@ -1,0 +1,136 @@
+# Copy to nemoclaw.yaml. Only the resolved copy under .runtime is deployable.
+apiVersion: nemoclaw.nvidia.com/v1alpha1
+kind: NemoClawConfig
+metadata:
+  name: agent-toolkit-101
+  # Zero UUID requests a stable, locally generated deployment ID.
+  uid: 00000000-0000-0000-0000-000000000000
+spec:
+  gateway:
+    management: managed
+    target:
+      docker:
+        # In your local copy, add the socket printed by this command
+        # (replace colima-toolkit with the context on your Docker host):
+        # docker context inspect colima-toolkit --format '{{.Endpoints.docker.Host}}'
+        # engine: unix:///Users/alex/.colima/toolkit/docker.sock
+        # Ubuntu Docker Engine typically uses unix:///var/run/docker.sock.
+        # Omit engine for agent-stack discovery. See docs/first-run.md.
+        port: 17671
+  inferenceProviders:
+    hosted:
+      provider: openai
+      api: openai-completions
+      endpoint: https://integrate.api.nvidia.com/v1
+      credential:
+        env: NVIDIA_API_KEY
+  policies:
+    restricted:
+      version: 1
+      filesystem_policy:
+        include_workdir: true
+        read_only:
+        - /bin
+        - /usr
+        - /lib
+        - /etc
+        - /opt
+        - /proc
+        - /dev/urandom
+        - /sbin
+        - /lib64
+        - /app
+        read_write:
+        - /sandbox
+        - /tmp
+        - /dev/null
+        - /home/node
+        - /dev/pts
+        - /dev/ptmx
+      landlock:
+        compatibility: hard_requirement
+      # NemoClaw adds endpoint access for the selected inference provider.
+      network_policies: {}
+      process:
+        run_as_user: '10001'
+        run_as_group: '10001'
+  sandboxes:
+    toolkit-hermes:
+      image:
+        # Zero digest requests the verified local build.
+        ref: local-agent@sha256:0000000000000000000000000000000000000000000000000000000000000000
+      network:
+        policyRef: restricted
+      harness:
+        kind: nvidia.fabric.hermes
+        settings:
+          sdk:
+            enabled: false
+          interfaces:
+            api:
+              port: 8642
+          plugins:
+            external:
+              paths:
+              - /opt/stack-accounting
+              - /opt/stack-runtime
+              entries:
+                stack-accounting:
+                  enabled: true
+                  config: {}
+                stack-runtime:
+                  enabled: true
+                  config: {}
+        runtime:
+          max_turns: 12
+        telemetry:
+          providers:
+            relay: {}
+        relay:
+          plugins:
+            dynamic:
+            - manifest: /opt/nemo-relay/plugins/switchyard/relay-plugin.toml
+              config:
+                priority: 0
+                switchyard_config_path: /etc/hermes/switchyard.toml
+            policy:
+              overrides:
+                nvidia.switchyard:
+                  attestation: integrity_only
+          components:
+          - kind: pricing
+            enabled: true
+            config:
+              sources:
+              - type: file
+                path: /etc/hermes/pricing.json
+          - kind: observability
+            enabled: true
+            config:
+              version: 4
+              enable_full_payloads: false
+              atof:
+                enabled: true
+                sinks:
+                - type: file
+                  output_directory: /sandbox/traces/atof
+                  filename: events.jsonl
+                  mode: append
+              atif:
+                enabled: true
+                output_directory: /sandbox/traces/atif
+                filename_template: trajectory-{session_id}.json
+      agent:
+        name: main
+        tools:
+          enabled:
+          - terminal
+          - file
+        inference:
+          routes:
+          - name: primary
+            providerRef: hosted
+            overrides:
+              model: showcase/routed
+        auth:
+          method: api-key

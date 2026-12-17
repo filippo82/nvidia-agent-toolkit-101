@@ -1,0 +1,57 @@
+@font-face {
+  font-family: "Inter";
+  src: url("inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("roboto-mono.ttf") format("truetype");
+  font-weight: 100 700;
+  font-display: swap;
+}
+body[data-md-color-scheme][data-md-color-primary] {
+  --md-text-font: "Inter", system-ui;
+  --md-code-font: "Roboto Mono";
+  --guide-green: #76b900;
+  --md-primary-fg-color: #004a32;
+  --md-typeset-a-color: var(--guide-green);
+  --md-accent-fg-color: var(--guide-green);
+  --md-accent-fg-color--transparent: #76b9001a;
+}
+.md-header {background: var(--md-primary-fg-color); color: #fff}
+.md-header .md-header__source {display: block; width: auto; max-width: none; flex-shrink: 0}
+.md-nav .md-nav__source {display: none}
+.project-links, .project-links a, .brev-preview {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  white-space: nowrap;
+  font-size: .7rem;
+  font-weight: 550;
+}
+.project-links {gap: .75rem}
+.project-links .md-icon svg {width: .95rem; height: .95rem}
+.project-links a:is(:hover, :focus-visible) {text-decoration: underline; text-underline-offset: .18rem}
+.brev-preview {color: #dbebdf}
+.brev-preview span {
+  padding: .12rem .35rem;
+  border-radius: 1rem;
+  background: #ffffff1f;
+  font-size: .55rem;
+}
+@media (max-width: 48em) {
+  .md-header__inner {flex-wrap: wrap}
+  .md-header .md-header__source {width: 100%; margin: 0; padding: 0 .4rem .35rem}
+  .project-links {justify-content: flex-end; gap: .55rem}
+  .project-links a, .brev-preview {font-size: .65rem}
+}
+body[data-md-color-scheme] :is(.md-main, .md-footer) a:any-link,
+body[data-md-color-scheme] :is(.md-main, .md-footer) a:any-link code {
+  color: var(--guide-green);
+}
+.md-typeset h1 {color: var(--md-default-fg-color); font-weight: 700}
+.md-typeset h2 {font-weight: 600}
+.md-typeset img {border-radius: .45rem}
+.md-typeset blockquote {border-color: #76b900; color: inherit}
+.md-typeset .viewer-link {display: inline-block; margin-bottom: 1rem; font-size: .76rem; font-weight: 600}

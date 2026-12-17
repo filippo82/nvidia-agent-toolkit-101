@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "run_id": "illustrative-sample",
+  "kind": "sample",
+  "pricing": {
+    "source": "Illustrative; not measured or current prices",
+    "as_of": "sample",
+    "models": {}
+  },
+  "config_sha256": "sample",
+  "summary": {
+    "baseline": {
+      "tasks": 3,
+      "successes": 3,
+      "infrastructure_failures": 0,
+      "accounting_complete": true,
+      "cost_usd": 0.06,
+      "known_cost_usd": 0.06,
+      "cost_per_success_usd": 0.02,
+      "latency_seconds": 24
+    },
+    "routed": {
+      "tasks": 3,
+      "successes": 3,
+      "infrastructure_failures": 0,
+      "accounting_complete": true,
+      "cost_usd": 0.020999999999999998,
+      "known_cost_usd": 0.020999999999999998,
+      "cost_per_success_usd": 0.006999999999999999,
+      "latency_seconds": 8.399999999999999
+    }
+  },
+  "savings_usd": 0.039,
+  "savings_percent": 65,
+  "cases": [
+    {
+      "condition": "baseline",
+      "task_id": "sum",
+      "healthy": true,
+      "success": true,
+      "reward": 1,
+      "latency_seconds": 8,
+      "atif": null,
+      "accounting": {
+        "complete": true,
+        "cost_usd": 0.02,
+        "known_cost_usd": 0.02,
+        "route_confirmed": true,
+        "gaps": [],
+        "calls": [
+          {
+            "id": "baseline-sum",
+            "model": "nemotron-capable",
+            "role": "answer",
+            "usage": {
+              "prompt_tokens": 1000,
+              "completion_tokens": 200
+            },
+            "cost_usd": 0.02,
+            "cost_source": "illustrative"
+          }
+        ],
+        "decisions": [
+          {
+            "algorithm": "passthrough",
+            "served_model": "nemotron-capable"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "baseline",
+      "task_id": "csv",
+      "healthy": true,
+      "success": true,
+      "reward": 1,
+      "latency_seconds": 8,
+      "atif": null,
+      "accounting": {
+        "complete": true,
+        "cost_usd": 0.02,
+        "known_cost_usd": 0.02,
+        "route_confirmed": true,
+        "gaps": [],
+        "calls": [
+          {
+            "id": "baseline-csv",
+            "model": "nemotron-capable",
+            "role": "answer",
+            "usage": {
+              "prompt_tokens": 1000,
+              "completion_tokens": 200
+            },
+            "cost_usd": 0.02,
+            "cost_source": "illustrative"
+          }
+        ],
+        "decisions": [
+          {
+            "algorithm": "passthrough",
+            "served_model": "nemotron-capable"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "baseline",
+      "task_id": "repair",
+      "healthy": true,
+      "success": true,
+      "reward": 1,
+      "latency_seconds": 8,
+      "atif": null,
+      "accounting": {
+        "complete": true,
+        "cost_usd": 0.02,
+        "known_cost_usd": 0.02,
+        "route_confirmed": true,
+        "gaps": [],
+        "calls": [
+          {
+            "id": "baseline-repair",
+            "model": "nemotron-capable",
+            "role": "answer",
+            "usage": {
+              "prompt_tokens": 1000,
+              "completion_tokens": 200
+            },
+            "cost_usd": 0.02,
+            "cost_source": "illustrative"
+          }
+        ],
+        "decisions": [
+          {
+            "algorithm": "passthrough",
+            "served_model": "nemotron-capable"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "routed",
+      "task_id": "sum",
+      "healthy": true,
+      "success": true,
+      "reward": 1,
+      "latency_seconds": 2.8,
+      "atif": null,
+      "accounting": {
+        "complete": true,
+        "cost_usd": 0.006999999999999999,
+        "known_cost_usd": 0.006999999999999999,
+        "route_confirmed": true,
+        "gaps": [],
+        "calls": [
+          {
+            "id": "routed-sum",
+            "model": "nemotron-efficient",
+            "role": "answer",
+            "usage": {
+              "prompt_tokens": 1000,
+              "completion_tokens": 200
+            },
+            "cost_usd": 0.006999999999999999,
+            "cost_source": "illustrative"
+          }
+        ],
+        "decisions": [
+          {
+            "algorithm": "stage_router",
+            "served_model": "nemotron-efficient"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "routed",
+      "task_id": "csv",
+      "healthy": true,
+      "success": true,
+      "reward": 1,
+      "latency_seconds": 2.8,
+      "atif": null,
+      "accounting": {
+        "complete": true,
+        "cost_usd": 0.006999999999999999,
+        "known_cost_usd": 0.006999999999999999,
+        "route_confirmed": true,
+        "gaps": [],
+        "calls": [
+          {
+            "id": "routed-csv",
+            "model": "nemotron-efficient",
+            "role": "answer",
+            "usage": {
+              "prompt_tokens": 1000,
+              "completion_tokens": 200
+            },
+            "cost_usd": 0.006999999999999999,
+            "cost_source": "illustrative"
+          }
+        ],
+        "decisions": [
+          {
+            "algorithm": "stage_router",
+            "served_model": "nemotron-efficient"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "routed",
+      "task_id": "repair",
+      "healthy": true,
+      "success": true,
+      "reward": 1,
+      "latency_seconds": 2.8,
+      "atif": null,
+      "accounting": {
+        "complete": true,
+        "cost_usd": 0.006999999999999999,
+        "known_cost_usd": 0.006999999999999999,
+        "route_confirmed": true,
+        "gaps": [],
+        "calls": [
+          {
+            "id": "routed-repair",
+            "model": "nemotron-efficient",
+            "role": "answer",
+            "usage": {
+              "prompt_tokens": 1000,
+              "completion_tokens": 200
+            },
+            "cost_usd": 0.006999999999999999,
+            "cost_source": "illustrative"
+          }
+        ],
+        "decisions": [
+          {
+            "algorithm": "stage_router",
+            "served_model": "nemotron-efficient"
+          }
+        ]
+      }
+    }
+  ],
+  "cost_by_model": [
+    {
+      "condition": "baseline",
+      "model": "nemotron-capable",
+      "role": "answer",
+      "known_cost_usd": 0.06,
+      "complete": true
+    },
+    {
+      "condition": "routed",
+      "model": "nemotron-efficient",
+      "role": "answer",
+      "known_cost_usd": 0.021,
+      "complete": true
+    }
+  ],
+  "task_details": {
+    "sum": {
+      "title": "Sum squares using Python",
+      "instructions": "Use Python in your terminal to sum the squares of integers 1 through 20. Put only the integer answer inside \\boxed{} in your final reply.",
+      "outputs": null
+    },
+    "csv": {
+      "title": "Calculate a total from a CSV file",
+      "instructions": "In /sandbox/work/evaluation create a CSV containing columns item,amount and rows apple,7; pear,11; apple,5. Use Python to read it and compute the total amount for apple. Put the answer inside \\boxed{}.",
+      "outputs": null
+    },
+    "repair": {
+      "title": "Implement and check triangular numbers",
+      "instructions": "In /sandbox/work/evaluation create a Python function triangular(n) returning sum(1..n). Add and run assertions for n=0, n=1, n=10. Then report triangular(100) inside \\boxed{}.",
+      "outputs": null
+    }
+  },
+  "task_repeats": 1
+}

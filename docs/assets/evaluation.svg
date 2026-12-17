@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 825 610">
+<title>How an attempt becomes evidence</title>
+<style>
+text{font-family:system-ui,sans-serif;fill:#182c22}.label{font-size:14px;letter-spacing:1.5px;font-weight:700;fill:#386440}.sub{font-size:16px;fill:#405347}.box{font-size:19px;font-weight:650}
+</style>
+<rect width="100%" height="100%" fill="#f2f6f0" rx="14"/>
+<path d="M0 0H825V58H0Z" fill="#182c22"/>
+<text x="24" y="37" style="fill:white;font-size:21px;font-weight:650">How an attempt becomes evidence</text>
+<g transform="translate(24 89)">
+<text class="label" x="0" y="0">01   /   SUBMIT</text>
+<g transform="translate(0 14)"><rect width="300" height="78" rx="12" fill="#fff" stroke="#c6d4c9"/><text x="18" y="31" class="box">Gym</text>
+<text x="18" y="58" class="sub">One task and one condition</text></g>
+<g transform="translate(477 14)"><rect width="300" height="78" rx="12" fill="#deefd3"/><text x="18" y="31" class="box">Hermes</text>
+<text x="18" y="58" class="sub">Runs tools in OpenShell</text></g>
+<text x="388" y="45" text-anchor="middle" class="sub">host bridge</text>
+<path d="M317 61H456m-8 -7 8 7 -8 7" fill="none" stroke="#2b6236" stroke-width="2.5"/>
+</g>
+<g transform="translate(24 223)">
+<text class="label" x="0" y="0">02   /   GRADE</text>
+<g transform="translate(0 14)"><rect width="300" height="78" rx="12" fill="#fff" stroke="#c6d4c9"/><text x="18" y="31" class="box">Answer or saved files</text>
+<text x="18" y="58" class="sub">Preserve the original response</text></g>
+<g transform="translate(477 14)"><rect width="300" height="78" rx="12" fill="#deefd3"/><text x="18" y="31" class="box">Independent checks</text>
+<text x="18" y="58" class="sub">Grade the answer or artifacts</text></g>
+<text x="388" y="45" text-anchor="middle" class="sub">verify</text>
+<path d="M317 61H456m-8 -7 8 7 -8 7" fill="none" stroke="#2b6236" stroke-width="2.5"/>
+</g>
+<g transform="translate(24 357)">
+<text class="label" x="0" y="0">03   /   ACCOUNT</text>
+<g transform="translate(0 14)"><rect width="300" height="78" rx="12" fill="#fff" stroke="#c6d4c9"/><text x="18" y="31" class="box">Relay + auxiliary ledger</text>
+<text x="18" y="58" class="sub">Calls, usage and routing</text></g>
+<g transform="translate(477 14)"><rect width="300" height="78" rx="12" fill="#deefd3"/><text x="18" y="31" class="box">Report processor</text>
+<text x="18" y="58" class="sub">Reconcile with saved rates</text></g>
+<text x="388" y="45" text-anchor="middle" class="sub">price</text>
+<path d="M317 61H456m-8 -7 8 7 -8 7" fill="none" stroke="#2b6236" stroke-width="2.5"/>
+</g>
+<g transform="translate(24 491)">
+<text class="label" x="0" y="0">04   /   COMPARE</text>
+<g transform="translate(0 14)"><rect width="300" height="78" rx="12" fill="#fff" stroke="#c6d4c9"/><text x="18" y="31" class="box">Same task and repeat</text>
+<text x="18" y="58" class="sub">Evaluated with complete cost</text></g>
+<g transform="translate(477 14)"><rect width="300" height="78" rx="12" fill="#deefd3"/><text x="18" y="31" class="box">Matched comparison</text>
+<text x="18" y="58" class="sub">Cost, pass rate and time</text></g>
+<text x="388" y="45" text-anchor="middle" class="sub">pair</text>
+<path d="M317 61H456m-8 -7 8 7 -8 7" fill="none" stroke="#2b6236" stroke-width="2.5"/>
+</g>
+</svg>

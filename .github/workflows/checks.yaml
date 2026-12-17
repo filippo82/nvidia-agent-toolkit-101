@@ -1,0 +1,61 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify and extract Betterleaks
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        env:
+          VERSION: "2.0.3"
+          SHA256: "08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac"
+        run: |
+          archive="betterleaks_${VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/betterleaks/betterleaks/releases/download/v${VERSION}/${archive}" \
+            --output "$archive"
+          printf '%s  %s\n' "$SHA256" "$archive" | sha256sum -c -
+          tar -xzf "$archive" betterleaks
+      - name: Scan Git history without publishing findings
+        shell: bash
+        run: |
+          status=0
+          "$RUNNER_TEMP/betterleaks" git . \
+            --include=merges,commit-messages,tag-messages \
+            --validate=false --analyze=false --no-allow-signatures \
+            --silent --redact=100 --exit-code=10 >/dev/null 2>&1 || status=$?
+          case "$status" in
+            0) echo "Betterleaks found no secrets." ;;
+            10) echo "::error::Possible secret detected. Run the redacted scan in CONTRIBUTING.md and follow SECURITY.md." ;;
+            *) echo "::error::Betterleaks could not complete the scan (exit $status)." ;;
+          esac
+          exit "$status"
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: 0.12.5
+      - run: uv sync --locked
+      - run: uv run python scripts/check_docs.py
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+      - run: uv run python scripts/check_dashboard.py
+      - run: uv run agent-stack docs --build-only
+      - run: uv run python scripts/check_site.py
+      - run: uv run pre-commit run --all-files
+      - name: Render the native Agent Config offline
+        run: |
+          cp nemoclaw.yaml.example nemoclaw.yaml
+          cp toolkit.yaml.example toolkit.yaml
+          uv run agent-stack configure
+          test -s .runtime/nemoclaw/agent-toolkit-101/deployment.preview.yaml
